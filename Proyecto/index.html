@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafetería Cat</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header>
+        <div class="container-hero">
+            <div class="container hero">
+                <div class="customer-support">
+                    <i class="fa-solid fa-headset"></i>
+                    <div class="content-customer-support">
+                        <span class="text">Número de Contacto</span>
+                        <span class="number">231-175-84-50</span>
+                    </div>
+                </div>
+
+                <div class="container-logo">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <h1 class="logo"><a href="/">Cafetería Cat</a></h1>
+                </div>
+
+                <div class="container-user">
+                    <i class="fa-solid fa-user" id="user-icon"></i>
+                    <i class="fa-solid fa-basket-shopping" id="cart-icon"></i>
+                    <i class="fa-solid fa-heart" id="favorites-icon"></i>
+                    <div class="content-shopping-cart">
+                        <span class="text">Carrito</span>
+                        <span class="number">(<span id="cart-count">0</span>)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-navbar">
+            <nav class="navbar container">
+                <i class="fa-solid fa-bars" id="menu-toggle"></i>
+                <ul class="menu" id="main-menu">
+                    <li><a href="#" class="menu-link active" data-section="home">Inicio</a></li>
+                    <li><a href="#" class="menu-link" data-section="moca">Moca Helado</a></li>
+                    <li><a href="#" class="menu-link" data-section="expreso">Expreso</a></li>
+                    <li><a href="#" class="menu-link" data-section="capuchino">Capuchino</a></li>
+                    <li><a href="#" class="menu-link" data-section="extras">Extras</a></li>
+                    <li><a href="#" class="menu-link" data-section="favorites">Favoritos</a></li>
+                    <li><a href="#" class="menu-link" data-section="data-structures">Estructuras</a></li>
+                </ul>
+
+                <form class="search-form" id="search-form">
+                    <input type="search" placeholder="Buscar..." id="search-input" />
+                    <button class="btn-search" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Inicio -->
+    <section class="banner" id="home-section">
+        <div class="content-banner">
+            <p>Café Delicioso</p>
+            <h2>100% Natural <br />Café Fresco</h2>
+            <a href="#" id="banner-btn">Comprar ahora</a>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="container container-features">
+            <div class="card-feature">
+                <i class="fa-solid fa-plane-up"></i>
+                <div class="feature-content">
+                    <span>Envío gratuito </span>
+                    <p></p>
+                </div>
+            </div>
+            <div class="card-feature">
+                <i class="fa-solid fa-wallet"></i>
+                <div class="feature-content">
+                    <span>Contrareembolso</span>
+                    <p>100% garantía de devolución de dinero</p>
+                </div>
+            </div>
+            <div class="card-feature">
+                <i class="fa-solid fa-gift"></i>
+                <div class="feature-content">
+                    <span>Tarjeta regalo especial</span>
+                    <p>Ofrece bonos especiales con regalo</p>
+                </div>
+            </div>
+            <div class="card-feature">
+                <i class="fa-solid fa-headset"></i>
+                <div class="feature-content">
+                    <span>Servicio al cliente de 8am a 5pm</span>
+                    <p>LLámenos al 231-175-84-50</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container top-categories">
+            <h1 class="heading-1">Mejores Categorías</h1>
+            <div class="container-categories">
+                <div class="card-category category-moca" data-category="moca">
+                    <p>Café moca</p>
+                    <span>Ver más</span>
+                </div>
+                <div class="card-category category-expreso" data-category="expreso">
+                    <p>Expreso Americano</p>
+                    <span>Ver más</span>
+                </div>
+                <div class="card-category category-capuchino" data-category="capuchino">
+                    <p>Capuchino</p>
+                    <span>Ver más</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container top-products">
+            <h1 class="heading-1">Mejores Productos</h1>
+
+            <div class="container-options">
+                <span class="active" data-filter="featured">Destacados</span>
+                <span data-filter="recent">Más recientes</span>
+                <span data-filter="bestsellers">Mejores Vendidos</span>
+            </div>
+
+            <div class="container-products" id="products-container">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <section class="gallery">
+            <img
+                src="https://pbs.twimg.com/media/EZM2pV8VcAEzCiT.jpg"
+                alt="Gallery Img1"
+                class="gallery-img-1"
+            /><img
+                src="https://images.unsplash.com/photo-1566670829018-352a0cf3fc9e?q=80&w=1129&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Gallery Img2"
+                class="gallery-img-2"
+            /><img
+                src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Gallery Img3"
+                class="gallery-img-3"
+            /><img
+                src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Gallery Img4"
+                class="gallery-img-4"
+            /><img
+                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Gallery Img5"
+                class="gallery-img-5"
+            />
+        </section>
+
+        <section class="container specials">
+            <h1 class="heading-1">Especiales</h1>
+
+            <div class="container-products" id="specials-container">
+                <!-- Los productos especiales se cargarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de Favoritos -->
+        <section class="container favorites-section" id="favorites-section" style="display: none;">
+            <h1 class="heading-1">Tus Favoritos</h1>
+            <div class="container-products" id="favorites-container">
+                <!-- Los productos favoritos se cargarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de Estructuras de Datos -->
+        <section class="container data-structures" id="data-structures-section" style="display: none;">
+            <h1 class="heading-1">Estructuras de Datos</h1>
+            <p class="structure-description">Explora cómo funcionan las estructuras de datos con ejemplos relacionados con nuestra cafetería.</p>
+            
+            <div class="structure-container">
+                <div class="structure-card">
+                    <h3><i class="fa-solid fa-layer-group"></i> Pila (Stack)</h3>
+                    <div class="structure-visualization" id="stack-visualization">
+                        <!-- La visualización de la pila se actualizará aquí -->
+                    </div>
+                    <div class="structure-controls">
+                        <input type="text" id="stack-input" placeholder="Agregar elemento (ej: Café)">
+                        <button id="stack-push">Agregar</button>
+                        <button id="stack-pop">Quitar</button>
+                    </div>
+                    <p>La pila funciona con el principio LIFO (Last In, First Out). Como una pila de tazas de café.</p>
+                </div>
+                
+                <div class="structure-card">
+                    <h3><i class="fa-solid fa-people-arrows"></i> Cola (Queue)</h3>
+                    <div class="structure-visualization" id="queue-visualization">
+                        <!-- La visualización de la cola se actualizará aquí -->
+                    </div>
+                    <div class="structure-controls">
+                        <input type="text" id="queue-input" placeholder="Agregar elemento (ej: Pedido)">
+                        <button id="queue-enqueue">Agregar</button>
+                        <button id="queue-dequeue">Atender</button>
+                    </div>
+                    <p>La cola funciona con el principio FIFO (First In, First Out). Como la fila para ordenar en la cafetería.</p>
+                </div>
+                
+                <div class="structure-card">
+                    <h3><i class="fa-solid fa-project-diagram"></i> Grafo (Graph)</h3>
+                    <div class="structure-visualization" id="graph-visualization">
+                        <!-- La visualización del grafo se actualizará aquí -->
+                    </div>
+                    <div class="structure-controls">
+                        <input type="text" id="graph-node1" placeholder="Nodo 1">
+                        <input type="text" id="graph-node2" placeholder="Nodo 2">
+                        <button id="graph-add">Conectar</button>
+                    </div>
+                    <p>Los grafos representan relaciones. Como qué cafés se combinan bien con ciertos postres.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container blogs">
+            <h1 class="heading-1">Últimos Blogs</h1>
+
+            <div class="container-blogs">
+                <div class="card-blog">
+                    <div class="container-img">
+                        <img src="https://cdn.shopify.com/s/files/1/0469/3193/files/1.-Portada_cce52863-26e5-484f-8494-c1c5716581e4_2048x2048.jpg?v=1667244138" alt="Imagen Blog 1" />
+                        <div class="button-group-blog">
+                            <span>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <span>
+                                <i class="fa-solid fa-link"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="content-blog">
+                        <h3>¿Que es lo que hacemos?</h3>
+                        <span>14 Marzo 2025</span>
+                        <div class="blog-content">
+                            <p>1. Pre-Orden y Pago Rápido: Esta es la función central. El estudiante ordena y paga desde su celular durante la clase.</p>
+                            <p>2. Menú Inteligente y Transparente: Publicamos el menú del día con alimentos y precios.</p>
+                            <p>3. Sistema de Saldo Escolar y Control: Cada alumno llevara el Control sobre sus pedidos, alimentos, tiempos y llevara su saldo con Control.</p>
+                            <p>4. Comunidad y Feedback Directo: Creamos un canal para que los alumnos voten por los menús o reporten un problema en segundos. Hacemos que la cafetería sea realmente parte de la escuela.</p>
+                            <p>Además, estamos implementando nuevas tecnologías para mejorar la experiencia del usuario, incluyendo un sistema de recomendaciones basado en preferencias anteriores y un sistema de recompensas por compras frecuentes.</p>
+                        </div>
+                        <div class="btn-read-more">Leer más</div>
+                    </div>
+                </div>
+                <div class="card-blog">
+                    <div class="container-img">
+                        <img src="https://perfectdailygrind.com/wp-content/uploads/2017/08/b4bdg_3_8_2017_9_41_15_854-1-e1502286325355.jpg" alt="Imagen Blog 2" />
+                        <div class="button-group-blog">
+                            <span>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <span>
+                                <i class="fa-solid fa-link"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="content-blog">
+                        <h3>Nuestra Misión y Visión</h3>
+                        <span>14 Marzo 2024</span>
+                        <div class="blog-content">
+                            <p>El problema no es la comida es la gestión de tiempo. Nuestro sistema de cafeteria es de talla "Unica" Para los alumnos que solamente tienen 30 minutos con una fila de 10 min es algo tedioso, afectando el tiempo y tiempo de comida Y para el que tiene una hora, sigue siendo un tiempo valioso que se pierde. Estamos fallando en ser eficientes y justos con el recurso más valioso de la escuela: el tiempo de nuestros alumnos.</p>
+                            <p>Nuestra misión es transformar la experiencia de la cafetería escolar mediante tecnología innovadora que ahorre tiempo, reduzca el estrés y mejore la satisfacción de los estudiantes. Visualizamos un entorno donde cada estudiante pueda disfrutar de una comida de calidad sin sacrificar su valioso tiempo de descanso o estudio.</p>
+                        </div>
+                        <div class="btn-read-more">Leer más</div>
+                    </div>
+                </div>
+                <div class="card-blog">
+                    <div class="container-img">
+                        <img src="https://st03.tepic.tecnm.mx/img_boletines/2022/03/1277/g-C4.jpg" alt="Imagen Blog 3" />
+                        <div class="button-group-blog">
+                            <span>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <span>
+                                <i class="fa-solid fa-link"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="content-blog">
+                        <h3>Sobre Nosotros</h3>
+                        <span>14 Marzo 2024</span>
+                        <div class="blog-content">
+                            <p>Hemos diseñado la aplicación que mata la fila y garantiza que cada estudiante aproveche su tiempo, sin importar su horario. La llamamos: "CAFETERÍA VIRTUAL". Es un nombre sencillo y poderoso, porque le devuelve el control a la comunidad.</p>
+                            <p>Nuestro equipo está compuesto por estudiantes y ex-alumnos apasionados por la tecnología y la mejora de la experiencia educativa. Creemos firmemente que pequeñas mejoras en el día a día pueden tener un impacto significativo en el bienestar y rendimiento académico de los estudiantes.</p>
+                            <p>Además de nuestra aplicación principal, estamos desarrollando funcionalidades adicionales como: sistema de reservas para eventos especiales, integración con el sistema de calificaciones para ofrecer recompensas por buen desempeño, y una plataforma de feedback en tiempo real para mejorar continuamente nuestros servicios.</p>
+                        </div>
+                        <div class="btn-read-more">Leer más</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="container coffee-detail" id="moca-section" style="display: none;">
+            <div class="coffee-detail-container">
+                <div class="coffee-image">
+                    <img src="https://images.immediate.co.uk/production/volatile/sites/54/2025/06/050620251749106539.jpeg?quality=90&resize=708,643" alt="Café Moca Helado">
+                </div>
+                <div class="coffee-info">
+                    <h1>Café MoKa Helado</h1>
+                    <div class="coffee-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <span>(128 reseñas)</span>
+                    </div>
+                    <div class="coffee-price">$35</div>
+                    <div class="coffee-description">
+                        <p>Nuestro delicioso Moca Helado combina espresso de alta calidad, chocolate premium y leche fría, coronado con crema batida y virutas de chocolate. Perfecto para los días calurosos o cuando necesitas un impulso refrescante.</p>
+                    </div>
+                    <div class="coffee-details">
+                        <h3>Detalles del Producto</h3>
+                        <ul>
+                            <li>Contiene espresso doble</li>
+                            <li>Hecho con chocolate belga</li>
+                            <li>Opción de leche regular, deslactosada o vegetal</li>
+                            <li>Incluye crema batida artesanal</li>
+                            <li>Tamaño: 16 oz (Grande)</li>
+                        </ul>
+                    </div>
+                    <div class="coffee-actions">
+                        <button class="btn-primary">Agregar al Carrito</button>
+                        <button class="btn-secondary" id="moca-favorite">Agregar a Favoritos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container coffee-detail" id="expreso-section" style="display: none;">
+            <div class="coffee-detail-container">
+                <div class="coffee-image">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Expreso Americano">
+                </div>
+                <div class="coffee-info">
+                    <h1>Expreso Americano</h1>
+                    <div class="coffee-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-alt"></i>
+                        <span>(95 reseñas)</span>
+                    </div>
+                    <div class="coffee-price">$28</div>
+                    <div class="coffee-description">
+                        <p>El Expreso Americano es la elección perfecta para los puristas del café. Preparado con granos arábica tostados oscuro y agua caliente, ofrece un sabor intenso y robusto con un acabado limpio.</p>
+                    </div>
+                    <div class="coffee-details">
+                        <h3>Detalles del Producto</h3>
+                        <ul>
+                            <li>Granos 100% arábica</li>
+                            <li>Tostado oscuro para un sabor intenso</li>
+                            <li>Preparado con agua filtrada</li>
+                            <li>Disponible en tamaño simple o doble</li>
+                            <li>Opción de agregar un shot extra</li>
+                        </ul>
+                    </div>
+                    <div class="coffee-actions">
+                        <button class="btn-primary">Agregar al Carrito</button>
+                        <button class="btn-secondary" id="expreso-favorite">Agregar a Favoritos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container coffee-detail" id="capuchino-section" style="display: none;">
+            <div class="coffee-detail-container">
+                <div class="coffee-image">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=715&q=80" alt="Capuchino">
+                </div>
+                <div class="coffee-info">
+                    <h1>Capuchino Clásico</h1>
+                    <div class="coffee-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span>(210 reseñas)</span>
+                    </div>
+                    <div class="coffee-price">$32</div>
+                    <div class="coffee-description">
+                        <p>Nuestro Capuchino Clásico es la combinación perfecta de espresso intenso, leche vaporizada y una generosa capa de espuma. Decorado con arte latte, cada taza es una experiencia única.</p>
+                    </div>
+                    <div class="coffee-details">
+                        <h3>Detalles del Producto</h3>
+                        <ul>
+                            <li>Proporción perfecta: 1/3 espresso, 1/3 leche, 1/3 espuma</li>
+                            <li>Leche vaporizada a la temperatura ideal</li>
+                            <li>Arte latte personalizado</li>
+                            <li>Opción de canela o cacao en polvo</li>
+                            <li>Disponible en tres tamaños</li>
+                        </ul>
+                    </div>
+                    <div class="coffee-actions">
+                        <button class="btn-primary">Agregar al Carrito</button>
+                        <button class="btn-secondary" id="capuchino-favorite">Agregar a Favoritos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container coffee-detail" id="extras-section" style="display: none;">
+            <div class="coffee-detail-container">
+                <div class="coffee-image">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Extras">
+                </div>
+                <div class="coffee-info">
+                    <h1>Extras y Complementos</h1>
+                    <div class="coffee-description">
+                        <p>Completa tu experiencia cafetera con nuestros deliciosos extras y complementos. Desde postres caseros hasta opciones para personalizar tu bebida favorita.</p>
+                    </div>
+                    <div class="coffee-details">
+                        <h3>Nuestros Extras</h3>
+                        <ul>
+                            <li>Croissants de almendra recién horneados - $25</li>
+                            <li>Galletas de chocolate artesanales - $18</li>
+                            <li>Shot extra de espresso - $10</li>
+                            <li>Jarabe de sabores (vainilla, avellana, caramelo) - $8</li>
+                            <li>Leche alternativa (almendra, avena, coco) - $12</li>
+                            <li>Crema batida extra - $5</li>
+                        </ul>
+                    </div>
+                    <div class="coffee-actions">
+                        <button class="btn-primary">Ver Menú Completo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h2>Tu Carrito de Compras</h2>
+            <div class="cart-items" id="cart-items">
+            </div>
+            <div class="cart-total" id="cart-total">Total: $0</div>
+            <button class="checkout-btn" id="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container container-footer">
+            <div class="menu-footer">
+                <div class="contact-info">
+                    <p class="title-footer">Información de Contacto</p>
+                    <ul>
+                        <li>
+                            Dirección: Aire Libre Teziutlan Puebla
+                        </li>
+                        <li>Teléfono: 231-175-84-50</li>
+                        <li>Fax: 55555300</li>
+                        <li>EmaiL: jmttz17224@gmail.com</li>
+                    </ul>
+                    <div class="social-icons">
+                        <span class="facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </span>
+                        <span class="twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </span>
+                        <span class="youtube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </span>
+                        <span class="pinterest">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </span>
+                        <span class="instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="information">
+                    <p class="title-footer">Información</p>
+                    <ul>
+                        <li><a href="#">Acerca de Nosotros</a></li>
+                        <li><a href="#">Información Delivery</a></li>
+                        <li><a href="#">Politicas de Privacidad</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Contactános</a></li>
+                    </ul>
+                </div>
+
+                <div class="my-account">
+                    <p class="title-footer">Mi cuenta</p>
+
+                    <ul>
+                        <li><a href="#">Mi cuenta</a></li>
+                        <li><a href="#">Historial de ordenes</a></li>
+                        <li><a href="#">Lista de deseos</a></li>
+                        <li><a href="#">Boletín</a></li>
+                        <li><a href="#">Reembolsos</a></li>
+                    </ul>
+                </div>
+
+                <div class="newsletter">
+                    <p class="title-footer">Boletín informativo</p>
+
+                    <div class="content">
+                        <p>
+                            Suscríbete a nuestros boletines ahora y mantente al
+                            día con nuevas colecciones y ofertas exclusivas.
+                        </p>
+                        <input type="email" placeholder="Ingresa el correo aquí..." id="newsletter-email">
+                        <button id="subscribe-btn">Suscríbete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>
+                    Desarrollado por Programación para el mundo &copy; 2025
+                </p>
+
+                <img src="https://www.freepnglogos.com/uploads/visa-card-png-3.png" alt="Pagos">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Café Irish",
+                price: 25,
+                originalPrice: 30,
+                discount: 15,
+                image: "https://huupa.coffee/cdn/shop/articles/warm-hot-americano-coffee-2024-05-22-13-37-28-utc-539197-298249_03f409db-6622-4059-b115-edfbc2639077.jpg?v=1742927846",
+                category: "featured",
+                rating: 4,
+                description: "Delicioso café irlandés con un toque de whiskey y crema.",
+                isFavorite: false
+            },
+            {
+                id: 2,
+                name: "Café Inglés",
+                price: 28,
+                originalPrice: 32,
+                discount: 22,
+                image: "https://blog.universaldeidiomas.com/wp-content/uploads/2019/06/Conoce-las-diferentes-formas-de-ordenar-un-caf%C3%A9-en-ingl%C3%A9s.jpg",
+                category: "featured",
+                rating: 3,
+                description: "Café inglés tradicional con un sabor suave y aromático.",
+                isFavorite: false
+            },
+            {
+                id: 3,
+                name: "Café Australiano",
+                price: 30,
+                originalPrice: 30,
+                discount: 0,
+                image: "https://www.sommelierdecafe.com/wp-content/uploads/2013/08/Flat-White-1.jpg",
+                category: "recent",
+                rating: 5,
+                description: "Café australiano estilo Flat White, suave y cremoso.",
+                isFavorite: false
+            },
+            {
+                id: 4,
+                name: "Café Helado",
+                price: 28,
+                originalPrice: 28,
+                discount: 0,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWzadcLz2rKC8Zw3qpsUwPTI7PkG5GkDfP6Q&s",
+                category: "recent",
+                rating: 4,
+                description: "Refrescante café helado perfecto para días calurosos.",
+                isFavorite: false
+            },
+            {
+                id: 5,
+                name: "Sodas Italiana",
+                price: 35,
+                originalPrice: 50,
+                discount: 13,
+                image: "https://cdn.shopify.com/s/files/1/0032/0674/2114/files/0d4fce130bd6a723598fa6215e70cf25.jpg?v=1739928670",
+                category: "specials",
+                rating: 4,
+                description: "Refrescante soda italiana con sabor a café.",
+                isFavorite: false
+            },
+            {
+                id: 6,
+                name: "Latte",
+                price: 27,
+                originalPrice: 35,
+                discount: 22,
+                image: "https://plus.unsplash.com/premium_photo-1664970900069-47e15574f7bf?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                category: "specials",
+                rating: 3,
+                description: "Café latte cremoso con un suave sabor a espresso.",
+                isFavorite: false
+            },
+            {
+                id: 7,
+                name: "Mocha",
+                price: 30,
+                originalPrice: 35,
+                discount: 30,
+                image: "https://plus.unsplash.com/premium_photo-1671559021617-63260def0504?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                category: "bestsellers",
+                rating: 5,
+                description: "Delicioso mocha con chocolate y café.",
+                isFavorite: false
+            },
+            {
+                id: 8,
+                name: "Chocolate",
+                price: 26,
+                originalPrice: 26,
+                discount: 0,
+                image: "https://images.unsplash.com/photo-1618576230663-9714aecfb99a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                category: "bestsellers",
+                rating: 4,
+                description: "Chocolate caliente cremoso y delicioso.",
+                isFavorite: false
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'featured';
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+
+        let stack = JSON.parse(localStorage.getItem('stack')) || [];
+        let queue = JSON.parse(localStorage.getItem('queue')) || [];
+        let graph = JSON.parse(localStorage.getItem('graph')) || {
+            nodes: ['Café', 'Leche', 'Chocolate', 'Azúcar', 'Crema'],
+            edges: [
+                { from: 'Café', to: 'Leche' },
+                { from: 'Café', to: 'Chocolate' },
+                { from: 'Leche', to: 'Crema' },
+                { from: 'Chocolate', to: 'Azúcar' }
+            ]
+        };
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainMenu = document.getElementById('main-menu');
+        const cartIcon = document.getElementById('cart-icon');
+        const favoritesIcon = document.getElementById('favorites-icon');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const cartItems = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const productsContainer = document.getElementById('products-container');
+        const specialsContainer = document.getElementById('specials-container');
+        const favoritesContainer = document.getElementById('favorites-container');
+        const filterOptions = document.querySelectorAll('.container-options span');
+        const categoryCards = document.querySelectorAll('.card-category');
+        const bannerBtn = document.getElementById('banner-btn');
+        const searchForm = document.getElementById('search-form');
+        const searchInput = document.getElementById('search-input');
+        const subscribeBtn = document.getElementById('subscribe-btn');
+        const newsletterEmail = document.getElementById('newsletter-email');
+        const readMoreBtns = document.querySelectorAll('.btn-read-more');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        const sections = document.querySelectorAll('section, .coffee-detail');
+        
+        const stackPushBtn = document.getElementById('stack-push');
+        const stackPopBtn = document.getElementById('stack-pop');
+        const stackInput = document.getElementById('stack-input');
+        const stackVisualization = document.getElementById('stack-visualization');
+        
+        const queueEnqueueBtn = document.getElementById('queue-enqueue');
+        const queueDequeueBtn = document.getElementById('queue-dequeue');
+        const queueInput = document.getElementById('queue-input');
+        const queueVisualization = document.getElementById('queue-visualization');
+        
+        const graphAddBtn = document.getElementById('graph-add');
+        const graphNode1 = document.getElementById('graph-node1');
+        const graphNode2 = document.getElementById('graph-node2');
+        const graphVisualization = document.getElementById('graph-visualization');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            renderSpecials();
+            renderFavorites();
+            setupEventListeners();
+            updateDataStructuresVisualization();
+        });
+
+        function setupEventListeners() {
+        
+            menuToggle.addEventListener('click', toggleMenu);
+            
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartModal);
+            checkoutBtn.addEventListener('click', checkout);
+            
+         
+            favoritesIcon.addEventListener('click', showFavoritesSection);
+            filterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    setActiveFilter(this);
+                    filterProducts(this.dataset.filter);
+                });
+            });
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    showCoffeeSection(this.dataset.category);
+                });
+            });
+            bannerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Redirigiendo a la página de productos destacados');
+            });
+            
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                searchProducts(searchInput.value);
+            });
+            
+            subscribeBtn.addEventListener('click', subscribeNewsletter);
+            
+            readMoreBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const blogContent = this.previousElementSibling;
+                    blogContent.classList.toggle('expanded');
+                    this.textContent = blogContent.classList.contains('expanded') ? 'Leer menos' : 'Leer más';
+                });
+            });
+            
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    setActiveMenuLink(this);
+                    showSection(this.dataset.section);
+                });
+            });
+            
+            // Estructuras de datos
+            stackPushBtn.addEventListener('click', pushToStack);
+            stackPopBtn.addEventListener('click', popFromStack);
+            queueEnqueueBtn.addEventListener('click', enqueueToQueue);
+            queueDequeueBtn.addEventListener('click', dequeueFromQueue);
+            graphAddBtn.addEventListener('click', addEdgeToGraph);
+            
+            document.getElementById('moca-favorite')?.addEventListener('click', function() {
+                toggleFavorite('moca');
+            });
+            document.getElementById('expreso-favorite')?.addEventListener('click', function() {
+                toggleFavorite('expreso');
+            });
+            document.getElementById('capuchino-favorite')?.addEventListener('click', function() {
+                toggleFavorite('capuchino');
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    closeCartModal();
+                }
+            });
+        }
+
+        function toggleMenu() {
+            mainMenu.classList.toggle('active');
+        }
+
+        function openCart() {
+            renderCartItems();
+            cartModal.style.display = 'flex';
+        }
+
+        function closeCartModal() {
+            cartModal.style.display = 'none';
+        }
+
+        function setActiveFilter(selected) {
+            filterOptions.forEach(option => option.classList.remove('active'));
+            selected.classList.add('active');
+        }
+
+        function setActiveMenuLink(selected) {
+            menuLinks.forEach(link => link.classList.remove('active'));
+            selected.classList.add('active');
+        }
+
+        function filterProducts(filter) {
+            currentFilter = filter;
+            renderProducts();
+        }
+
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            const targetSection = document.getElementById(sectionId + '-section');
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                
+                if (sectionId === 'favorites') {
+                    renderFavorites();
+                }
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function showCoffeeSection(category) {
+            showSection(category);
+        }
+
+        function showFavoritesSection() {
+            showSection('favorites');
+        }
+
+        function searchProducts(query) {
+            if (query.trim() === '') {
+                alert('Por favor, ingresa un término de búsqueda');
+                return;
+            }
+            alert(`Buscando: ${query}`);
+        }
+
+        function subscribeNewsletter() {
+            const email = newsletterEmail.value;
+            if (email.trim() === '' || !isValidEmail(email)) {
+                alert('Por favor, ingresa un email válido');
+                return;
+            }
+            alert(`¡Gracias por suscribirte con el email: ${email}!`);
+            newsletterEmail.value = '';
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            alert(`¡${product.name} agregado al carrito!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function renderCartItems() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Tu carrito está vacío</p>';
+                cartTotal.textContent = 'Total: $0';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>Cantidad: ${item.quantity}</p>
+                    </div>
+                    <div class="cart-item-price">$${itemTotal}</div>
+                    <div class="remove-item" onclick="removeFromCart(${item.id})">
+                        <i class="fa-solid fa-trash"></i>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `Total: $${total}`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            alert('¡Gracias por tu compra! Serás redirigido a la página de pago.');
+            cart = [];
+            updateCartCount();
+            closeCartModal();
+        }
+
+        // Funciones de favoritos
+        function toggleFavorite(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const index = favorites.findIndex(fav => fav.id === productId);
+            
+            if (index === -1) {
+                favorites.push(product);
+                product.isFavorite = true;
+                alert(`¡${product.name} agregado a favoritos!`);
+            } else {
+                favorites.splice(index, 1);
+                product.isFavorite = false;
+                alert(`¡${product.name} eliminado de favoritos!`);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            if (document.getElementById('favorites-section').style.display === 'block') {
+                renderFavorites();
+            }
+            
+            renderProducts();
+            renderSpecials();
+        }
+
+        function renderFavorites() {
+            favoritesContainer.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                favoritesContainer.innerHTML = '<p>No tienes productos favoritos aún.</p>';
+                return;
+            }
+            
+            favorites.forEach(product => {
+                const productCard = createProductCard(product, true);
+                favoritesContainer.appendChild(productCard);
+            });
+        }
+
+        function renderProducts() {
+            const filteredProducts = products.filter(product => 
+                product.category === currentFilter || currentFilter === 'featured'
+            );
+            
+            productsContainer.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        function renderSpecials() {
+            const specialProducts = products.filter(product => 
+                product.category === 'specials' || product.discount > 0
+            );
+            
+            specialsContainer.innerHTML = '';
+            
+            specialProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                specialsContainer.appendChild(productCard);
+            });
+        }
+
+        function createProductCard(product, isFavoriteView = false) {
+            const card = document.createElement('div');
+            card.className = 'card-product';
+            
+            const discountBadge = product.discount > 0 
+                ? `<span class="discount">-${product.discount}%</span>` 
+                : '';
+            
+            const originalPrice = product.originalPrice > product.price 
+                ? `<span>$${product.originalPrice}</span>` 
+                : '';
+            
+            const stars = generateStars(product.rating);
+            
+            const favoriteClass = product.isFavorite ? 'favorite-btn active' : 'favorite-btn';
+            const favoriteIcon = product.isFavorite ? 'fa-solid' : 'fa-regular';
+            
+            card.innerHTML = `
+                <div class="container-img">
+                    <img src="${product.image}" alt="${product.name}" />
+                    ${discountBadge}
+                    <div class="${favoriteClass}" onclick="toggleFavorite(${product.id})">
+                        <i class="${favoriteIcon} fa-heart"></i>
+                    </div>
+                    <div class="button-group">
+                        <span onclick="viewProduct(${product.id})">
+                            <i class="fa-regular fa-eye"></i>
+                        </span>
+                        <span onclick="addToWishlist(${product.id})">
+                            <i class="fa-regular fa-heart"></i>
+                        </span>
+                        <span onclick="compareProduct(${product.id})">
+                            <i class="fa-solid fa-code-compare"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="content-card-product">
+                    <div class="stars">
+                        ${stars}
+                    </div>
+                    <h3>${product.name}</h3>
+                    <span class="add-cart" onclick="addToCart(${product.id})">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </span>
+                    <p class="price">$${product.price} ${originalPrice}</p>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<i class="fa-solid fa-star"></i>';
+                } else {
+                    stars += '<i class="fa-regular fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+        function viewProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Vista previa de: ${product.name}\n\n${product.description}`);
+        }
+
+        function addToWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`¡${product.name} agregado a tu lista de deseos!`);
+        }
+
+        function compareProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Comparando: ${product.name}`);
+        }
+
+        function pushToStack() {
+            const value = stackInput.value.trim();
+            if (value === '') {
+                alert('Por favor, ingresa un valor para agregar a la pila');
+                return;
+            }
+            
+            stack.push(value);
+            stackInput.value = '';
+            updateDataStructuresVisualization();
+            localStorage.setItem('stack', JSON.stringify(stack));
+        }
+
+        function popFromStack() {
+            if (stack.length === 0) {
+                alert('La pila está vacía');
+                return;
+            }
+            
+            const poppedValue = stack.pop();
+            alert(`Elemento eliminado: ${poppedValue}`);
+            updateDataStructuresVisualization();
+            localStorage.setItem('stack', JSON.stringify(stack));
+        }
+
+        function enqueueToQueue() {
+            const value = queueInput.value.trim();
+            if (value === '') {
+                alert('Por favor, ingresa un valor para agregar a la cola');
+                return;
+            }
+            
+            queue.push(value);
+            queueInput.value = '';
+            updateDataStructuresVisualization();
+            localStorage.setItem('queue', JSON.stringify(queue));
+        }
+
+        function dequeueFromQueue() {
+            if (queue.length === 0) {
+                alert('La cola está vacía');
+                return;
+            }
+            
+            const dequeuedValue = queue.shift();
+            alert(`Elemento atendido: ${dequeuedValue}`);
+            updateDataStructuresVisualization();
+            localStorage.setItem('queue', JSON.stringify(queue));
+        }
+
+        function addEdgeToGraph() {
+            const node1 = graphNode1.value.trim();
+            const node2 = graphNode2.value.trim();
+            
+            if (node1 === '' || node2 === '') {
+                alert('Por favor, ingresa ambos nodos para crear una conexión');
+                return;
+            }
+            
+            if (!graph.nodes.includes(node1)) {
+                graph.nodes.push(node1);
+            }
+            if (!graph.nodes.includes(node2)) {
+                graph.nodes.push(node2);
+            }
+            
+            graph.edges.push({ from: node1, to: node2 });
+            
+            graphNode1.value = '';
+            graphNode2.value = '';
+            
+            updateDataStructuresVisualization();
+            localStorage.setItem('graph', JSON.stringify(graph));
+        }
+
+        function updateDataStructuresVisualization() {
+            stackVisualization.innerHTML = '';
+            if (stack.length === 0) {
+                stackVisualization.innerHTML = '<p>La pila está vacía</p>';
+            } else {
+                stackVisualization.innerHTML = '<p>Elementos (de arriba a abajo):</p>';
+                const stackList = document.createElement('div');
+                stackList.style.display = 'flex';
+                stackList.style.flexDirection = 'column-reverse';
+                stackList.style.gap = '5px';
+                
+                stack.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.style.backgroundColor = '#8d6e63';
+                    itemElement.style.color = 'white';
+                    itemElement.style.padding = '8px';
+                    itemElement.style.borderRadius = '4px';
+                    itemElement.style.textAlign = 'center';
+                    itemElement.textContent = item;
+                    stackList.appendChild(itemElement);
+                });
+                
+                stackVisualization.appendChild(stackList);
+            }
+            
+            queueVisualization.innerHTML = '';
+            if (queue.length === 0) {
+                queueVisualization.innerHTML = '<p>La cola está vacía</p>';
+            } else {
+                queueVisualization.innerHTML = '<p>Elementos (de frente a final):</p>';
+                const queueList = document.createElement('div');
+                queueList.style.display = 'flex';
+                queueList.style.gap = '5px';
+                queueList.style.flexWrap = 'wrap';
+                
+                queue.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.style.backgroundColor = '#5d4037';
+                    itemElement.style.color = 'white';
+                    itemElement.style.padding = '8px';
+                    itemElement.style.borderRadius = '4px';
+                    itemElement.style.textAlign = 'center';
+                    itemElement.textContent = item;
+                    queueList.appendChild(itemElement);
+                });
+                
+                queueVisualization.appendChild(queueList);
+            }
+            
+            graphVisualization.innerHTML = '';
+            if (graph.nodes.length === 0) {
+                graphVisualization.innerHTML = '<p>El grafo está vacío</p>';
+            } else {
+                graphVisualization.innerHTML = '<p>Nodos y conexiones:</p>';
+                
+                const nodesContainer = document.createElement('div');
+                nodesContainer.style.marginBottom = '15px';
+                nodesContainer.innerHTML = `<strong>Nodos:</strong> ${graph.nodes.join(', ')}`;
+                graphVisualization.appendChild(nodesContainer);
+                
+                const edgesContainer = document.createElement('div');
+                edgesContainer.innerHTML = '<strong>Conexiones:</strong>';
+                const edgesList = document.createElement('ul');
+                edgesList.style.marginTop = '5px';
+                
+                graph.edges.forEach(edge => {
+                    const edgeItem = document.createElement('li');
+                    edgeItem.textContent = `${edge.from} ↔ ${edge.to}`;
+                    edgesList.appendChild(edgeItem);
+                });
+                
+                edgesContainer.appendChild(edgesList);
+                graphVisualization.appendChild(edgesContainer);
+            }
+        }
+    </script>
+</body>
+</html>
